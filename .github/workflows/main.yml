@@ -22,6 +22,11 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Create lib folder and move Dart files
+        run: |
+          mkdir -p lib
+          mv *.dart lib/ 2>/dev/null || true
+
       - name: Get dependencies
         run: flutter pub get
 
@@ -33,4 +38,5 @@ jobs:
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
+          
           
